@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Upix Networks - Home</title>
+<link rel="icon" href="img/favicon1.png" type="image/png">
+</head>
+<body>
+<header>
+    <a href="principal.html">
+        <img src="https://www.peeringdb.com/m/2.72.1/logos_user_supplied/org-18316-3eeb67d3.png" 
+             alt="Logo Upix Networks" style="height:50px;">
+    </a>
+    <nav>
+        <button id="theme-toggle" class="theme-toggle">🌙</button>
+        <a href="index.html">Registrar</a>
+        <a href="get.html">Banco de Dados</a>
+        <a href="put.html">Editar</a>
+        <a href="delete.html">Enviar</a>
+        <a href="precificacao.html">Precificação</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>Cards Vencidos</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Card</th>
+                <th>Gerente</th>
+                <th>Última Atualização</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody id="cards-vencidos"></tbody>
+    </table>
+
+    <h1 style="margin-top:40px;">Cards Próximo do Vencimento</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Card</th>
+                <th>Gerente</th>
+                <th>Última Atualização</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody id="cards-proximos"></tbody>
+    </table>
+</div>
+
+<script>
+const toggleBtn = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Verifica se o usuário já tem preferência salva
+if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark-mode');
+    toggleBtn.textContent = '🌞';
+}
+
+toggleBtn.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+    const isDark = body.classList.contains('dark-mode');
+    toggleBtn.textContent = isDark ? '🌞' : '🌙';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+});
+// 📅 Calcula a diferença em dias
+function diasDesde(dataString) {
+    const hoje = new Date();
+    const data = new Date(dataString);
+    const diffTime = hoje - data;
+    return Math.floor(diffTime / (1000 * 60 * 60 * 24));
+}
+
+// 🔄 Atualiza card com data atual
+function atualizarCard(card) {
+    fetch('http://localhost:3000/pessoas')
+    .then(res => res.json())
+    .then(dados => {
+        const pessoa = dados.find(p => p.card == card);
+        if (!pessoa) {
+            alert('Card não encontrado!');
+            return;
+        }
+
+        const hojeISO = new Date().toISOString().split('T')[0];
+
+        fetch(`http://localhost:3000/pessoas/${pessoa.id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...pessoa, uat: hojeISO })
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert(`Card ${data.card} atualizado para ${data.uat}`);
+            location.reload();
+        });
+    })
+    .catch(err => console.error('Erro ao atualizar card:', err));
+}
+
+// ✉️ Cria botão de e-mail para Outlook Web
+function criarBotaoEmailWeb(card, gerente, parceiro1, parceiro2, parceiro3) {
+    const corpoEmail = encodeURIComponent(
+        `Bom dia,%0D%0ATudo bem?%0D%0A%0D%0AAlgum retorno?%0D%0A%0D%0AObrigado pela atenção.%0D%0AAtenciosamente,%0D%0AMurillo Pimenta`
+    );
+
+    // pega o primeiro parceiro que parece ser um e-mail
+    const destinatario = [parceiro1, parceiro2, parceiro3].find(p => p && p.includes('@')) || '';
+
+    const assunto = encodeURIComponent(`Card ${card} vencido - ${gerente}`);
+
+    const urlOutlook = `https://outlook.office.com/mail/deeplink/compose?to=${destinatario}&subject=${assunto}&body=${corpoEmail}`;
+
+    const btn = document.createElement('button');
+    btn.textContent = 'Enviar E-mail';
+    btn.classList.add('btn-email-web');
+    btn.onclick = () => window.open(urlOutlook, '_blank');
+    return btn;
+}
+
+// 🧾 Preenche tabelas
+fetch('http://localhost:3000/pessoas')
+.then(res => res.json())
+.then(dados => {
+    const tbodyVencidos = document.getElementById('cards-vencidos');
+    const tbodyProximos = document.getElementById('cards-proximos');
+
+    dados.forEach(pessoa => {
+        const dias = diasDesde(pessoa.uat);
+
+        const tr = document.createElement('tr');
+        const tdAcoes = document.createElement('td');
+
+        // botão atualizar
+        const btnAtualizar = document.createElement('button');
+        btnAtualizar.textContent = 'Atualizar';
+        btnAtualizar.onclick = () => atualizarCard(pessoa.card);
+        btnAtualizar.classList.add('btn-atualizar');
+
+        // botão e-mail web
+        const btnEmailWeb = criarBotaoEmailWeb(
+            pessoa.card,
+            pessoa.gerente,
+            pessoa.parceiro1,
+            pessoa.parceiro2,
+            pessoa.parceiro3
+        );
+
+        tdAcoes.appendChild(btnAtualizar);
+        tdAcoes.appendChild(document.createTextNode(' '));
+        tdAcoes.appendChild(btnEmailWeb);
+
+        tr.innerHTML = `
+            <td>${pessoa.card}</td>
+            <td>${pessoa.gerente}</td>
+            <td>${pessoa.uat}</td>
+        `;
+        tr.appendChild(tdAcoes);
+
+        if (dias >= 2) {
+            tbodyVencidos.appendChild(tr);
+        } else if (dias === 1) {
+            tbodyProximos.appendChild(tr);
+        }
+    });
+})
+.catch(err => console.error('Erro ao buscar dados:', err));
+</script>
+
+<footer>
+    Desenvolvido por <strong>Murillo Pimenta</strong> - Todos os direitos reservados ©
+</footer>
+</body>
+</html>

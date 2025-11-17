@@ -1,0 +1,82 @@
+{
+  "pessoas": [
+    {
+      "id": "b49b",
+      "card": "14419",
+      "gerente": "Federico",
+      "dataAB": "2025-11-06",
+      "uat": "2025-11-17",
+      "servico": "DIA",
+      "capacidade": "20MB/29",
+      "local": "Garça",
+      "parceiro1": "Embratel",
+      "parceiro2": "",
+      "parceiro3": ""
+    },
+    {
+      "id": "2fb2",
+      "card": "14553",
+      "gerente": "Federico",
+      "dataAB": "2025-11-13",
+      "uat": "2025-11-17",
+      "servico": "DIA",
+      "capacidade": "1GB",
+      "local": "ES",
+      "parceiro1": "Embratel",
+      "parceiro2": "",
+      "parceiro3": ""
+    },
+    {
+      "id": "cd1c",
+      "card": "14563",
+      "gerente": "Federico",
+      "dataAB": "2025-11-13",
+      "uat": "2025-11-17",
+      "servico": "DIA",
+      "capacidade": "50MB",
+      "local": "PA",
+      "parceiro1": "Algar",
+      "parceiro2": "Embratel",
+      "parceiro3": ""
+    },
+    {
+      "id": "1a94",
+      "card": "14565",
+      "gerente": "Federico",
+      "dataAB": "2025-11-13",
+      "uat": "2025-11-17",
+      "servico": "DIA",
+      "capacidade": "200MB",
+      "local": "Sorocaba",
+      "parceiro1": "Mundivox",
+      "parceiro2": "",
+      "parceiro3": ""
+    },
+    {
+      "id": "24e5",
+      "card": "14591",
+      "gerente": "Federico",
+      "dataAB": "2025-11-17",
+      "uat": "2025-11-17",
+      "servico": "L2L",
+      "capacidade": "100MB",
+      "local": "São Paulo",
+      "parceiro1": "Mundivox",
+      "parceiro2": "",
+      "parceiro3": ""
+    },
+    {
+      "id": "5a28",
+      "card": "14589",
+      "gerente": "Lu H. Chih",
+      "dataAB": "2025-11-17",
+      "uat": "2025-11-17",
+      "servico": "L2L",
+      "capacidade": "10GB",
+      "local": "Alemanha",
+      "parceiro1": "Tigo",
+      "parceiro2": "Unit",
+      "parceiro3": "GTT"
+    }
+  ]
+}

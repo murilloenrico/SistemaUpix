@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Upix Networks - Registro</title>
+<link rel="icon" href="img/favicon1.png" type="image/png">
+</head>
+<body>
+<header>
+    <a href="principal.html">
+        <img src="https://www.peeringdb.com/m/2.72.1/logos_user_supplied/org-18316-3eeb67d3.png" 
+             alt="Logo Upix Networks" style="height:50px;">
+    </a>
+    <nav>
+        <button id="theme-toggle" class="theme-toggle">🌙</button>
+        <a href="index.html">Registrar</a>
+        <a href="get.html">Banco de Dados</a>
+        <a href="put.html">Editar</a>
+        <a href="delete.html">Enviar</a>
+        <a href="precificacao.html">Precificação</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>Registrar</h1>
+    <form>
+        <div class="form-group">
+            <label for="card">Card:</label>
+            <input type="number" id="card">
+        </div>
+
+<div class="form-group">
+    <label for="gerente">Gerente de Contas:</label>
+    <select id="gerente">
+        <option value="">-- Selecione --</option>
+        <option value="Federico">Federico</option>
+        <option value="Lu H. Chih">Lu H. Chih</option>
+        <option value="Ademir">Ademir</option>
+        <option value="Pamela">Pamela</option>
+        <option value="Amanda">Amanda</option>
+        <option value="Galvão">Galvão</option>
+        <option value="Everton">Everton</option>
+    </select>
+</div>
+
+        <div class="form-group">
+            <label for="dataAB">Data de Abertura:</label>
+            <input type="date" id="dataAB">
+        </div>
+
+        <div class="form-group">
+            <label for="uat">Última Atualização:</label>
+            <input type="date" id="uat">
+        </div>
+
+<div class="form-group">
+    <label for="servico">Serviço:</label>
+    <select id="servico">
+        <option value="">-- Selecione --</option>
+        <option value="DIA">DIA</option>
+        <option value="L2L">L2L</option>
+        <option value="WAVE">WAVE</option>
+        <option value="Baremetal">Baremetal</option>
+        <option value="Colocation">Colocation</option>
+    </select>
+</div>
+
+        <div class="form-group">
+            <label for="capacidade">Capacidade:</label>
+            <input type="text" id="capacidade">
+        </div>
+
+        <div class="form-group">
+            <label for="local">Local:</label>
+            <input type="text" id="local">
+        </div>
+
+        <!-- PARCEIROS COM LISTBOX SEM EMAILS -->
+        <div class="form-group">
+            <label for="parceiro1">Parceiro 1:</label>
+            <select id="parceiro1">
+                <option value="">-- Selecione --</option>
+                <option value="Mundivox">Mundivox</option>
+                <option value="BrasilTecpar">BrasilTecpar</option>
+                <option value="Desktop">Desktop</option>
+                <option value="Mega">Mega</option>
+                <option value="Sothis">Sothis</option>
+                <option value="WCS">WCS</option>
+                <option value="WOW">WOW</option>
+                <option value="Cirion">Cirion</option>
+                <option value="Cogentco">Cogentco</option>
+                <option value="Tigo">Tigo</option>
+                <option value="Millicom">Millicom</option>
+                <option value="Teco">Teco</option>
+                <option value="GTT">GTT</option>
+                <option value="Unit">Unit</option>
+                <option value="Telium">Telium</option>
+                <option value="Algar">Algar</option>
+                <option value="1Telecom">1Telecom</option>
+                <option value="WFibra">WFibra</option>
+                <option value="SempreNet">SempreNet</option>
+                <option value="Master">Master</option> 
+                <option value="NWI">NWI</option>
+                <option value="Embratel">Embratel</option>
+                <option value="Giga+Fibra">Giga+Fibra</option> 
+                <option value="NBN">NBN</option> 
+                <option value="Vivas">Vivas</option>   
+                <option value="Panda">Panda</option>
+                <option value="Vipway">Vipway</option>   
+                <option value="BRdigital">BRdigital</option>
+                <option value="AltaRede">AltaRede</option>  
+                <option value="NetTurbo">NetTurbo</option>  
+                <option value="Ufinet">Ufinet</option>  
+                <option value="Hostfiber">Hostfiber</option>                    
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="parceiro2">Parceiro 2:</label>
+            <select id="parceiro2">
+                <option value="">-- Selecione --</option>
+                <option value="Mundivox">Mundivox</option>
+                <option value="BrasilTecpar">BrasilTecpar</option>
+                <option value="Desktop">Desktop</option>
+                <option value="Mega">Mega</option>
+                <option value="Sothis">Sothis</option>
+                <option value="WCS">WCS</option>
+                <option value="WOW">WOW</option>
+                <option value="Cirion">Cirion</option>
+                <option value="Cogentco">Cogentco</option>
+                <option value="Tigo">Tigo</option>
+                <option value="Millicom">Millicom</option>
+                <option value="Teco">Teco</option>
+                <option value="GTT">GTT</option>
+                <option value="Unit">Unit</option>
+                <option value="Telium">Telium</option>
+                <option value="Algar">Algar</option>
+                <option value="1Telecom">1Telecom</option>
+                <option value="WFibra">WFibra</option>
+                <option value="SempreNet">SempreNet</option>
+                <option value="Master">Master</option> 
+                <option value="NWI">NWI</option>
+                <option value="Embratel">Embratel</option>
+                <option value="Giga+Fibra">Giga+Fibra</option> 
+                <option value="NBN">NBN</option> 
+                <option value="Vivas">Vivas</option>   
+                <option value="Panda">Panda</option>
+                <option value="Vipway">Vipway</option>   
+                <option value="BRdigital">BRdigital</option>
+                <option value="AltaRede">AltaRede</option>  
+                <option value="NetTurbo">NetTurbo</option>  
+                <option value="Ufinet">Ufinet</option>  
+                <option value="Hostfiber">Hostfiber</option>         
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="parceiro3">Parceiro 3:</label>
+            <select id="parceiro3">
+                <option value="">-- Selecione --</option>
+                <option value="Mundivox">Mundivox</option>
+                <option value="BrasilTecpar">BrasilTecpar</option>
+                <option value="Desktop">Desktop</option>
+                <option value="Mega">Mega</option>
+                <option value="Sothis">Sothis</option>
+                <option value="WCS">WCS</option>
+                <option value="WOW">WOW</option>
+                <option value="Cirion">Cirion</option>
+                <option value="Cogentco">Cogentco</option>
+                <option value="Tigo">Tigo</option>
+                <option value="Millicom">Millicom</option>
+                <option value="Teco">Teco</option>
+                <option value="GTT">GTT</option>
+                <option value="Unit">Unit</option>
+                <option value="Telium">Telium</option>
+                <option value="Algar">Algar</option>
+                <option value="1Telecom">1Telecom</option>
+                <option value="WFibra">WFibra</option>
+                <option value="SempreNet">SempreNet</option>
+                <option value="Master">Master</option>  
+                <option value="NWI">NWI</option>
+                <option value="Embratel">Embratel</option>
+                <option value="Giga+Fibra">Giga+Fibra</option> 
+                <option value="NBN">NBN</option> 
+                <option value="Vivas">Vivas</option>   
+                <option value="Panda">Panda</option>
+                <option value="Vipway">Vipway</option>   
+                <option value="BRdigital">BRdigital</option>
+                <option value="AltaRede">AltaRede</option>  
+                <option value="NetTurbo">NetTurbo</option>  
+                <option value="Ufinet">Ufinet</option>  
+                <option value="Hostfiber">Hostfiber</option>              
+            </select>
+        </div>
+
+        <div class="form-buttons">
+            <button type="button" onclick="enviarDados()">Enviar</button>
+        </div>
+    </form>
+</div>
+
+<script src="js/post.js"></script>
+
+<footer>
+    Desenvolvido por <strong>Murillo Pimenta</strong> - Todos os direitos reservados ©
+</footer>
+</body>
+</html>

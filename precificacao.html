@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Upix Networks - Precificação</title>
+<link rel="stylesheet" href="precificacao.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="precificacao.js"></script>
+<link rel="icon" href="img/favicon1.png" type="image/png">
+</head>
+<body>
+<header class="topbar">
+  <a href="principal.html" class="logo">
+    <img src="https://www.peeringdb.com/m/2.72.1/logos_user_supplied/org-18316-3eeb67d3.png" alt="Upix" />
+  </a>
+  <nav class="nav">
+        <button id="theme-toggle" class="theme-toggle">🌙</button>
+        <a href="index.html">Registrar</a>
+        <a href="get.html">Banco de Dados</a>
+        <a href="put.html">Editar</a>
+        <a href="delete.html">Enviar</a>
+        <a href="precificacao.html">Precificação</a>
+  </nav>
+</header>
+
+<main class="page">
+  <section class="panel">
+    <h1>Calculadora de Precificação</h1>
+
+    <div class="grid-4">
+      <!-- Parceiro -->
+      <div class="card">
+        <label>Parceiro</label>
+        <select id="parceiro">
+          <option value="">-- Selecione --</option>
+
+          <!-- value = código NNI (quando existir). se não existe, value="" -->
+          <!-- os rótulos permanecem o nome do parceiro -->
+          <option value="MUNDIVOX">Mundivox</option>
+          <option value="BRASILTECPAR">BrasilTecpar</option>
+          <option value="DESKTOP">Desktop</option>
+          <option value="MEGA">Mega</option>
+          <option value="">Sothis</option>
+          <option value="">WCS</option>
+          <option value="WOW">WOW</option>
+          <option value="">Cirion</option>
+          <option value="">Cogentco</option>
+          <option value="">Tigo</option>
+          <option value="">Millicom</option>
+          <option value="">Teco</option>
+          <option value="">GTT</option>
+          <option value="">Unit</option>
+          <option value="TELIUM">Telium</option>
+          <option value="">Algar</option>
+          <option value="">1Telecom</option>
+          <option value="">WFibra</option>
+          <option value="">SempreNet</option>
+          <option value="MASTER">Master</option>
+          <option value="NWI">NWI</option>
+          <option value="">Embratel</option>
+          <option value="GIGA+FIBRA">Giga+Fibra</option>
+          <option value="NBN">NBN</option>
+          <option value="VIVAS">Vivas</option>
+          <option value="PANDA">Panda</option>
+          <option value="VIPWAY">Vipway</option>
+          <option value="BRDIGITAL">BRdigital</option>
+          <option value="ALTAREDE">AltaRede</option>
+          <option value="NETTURBO">NetTurbo</option>
+          <option value="UFINET">Ufinet</option>
+          <option value="HOSTFIBER">Hostfiber</option>
+        </select>
+
+        <p id="nniLabel" class="muted">NNI correspondente: -</p>
+        <p id="crossNNI" class="muted">Data Center: -</p>
+      </div>
+
+      <!-- Velocidade -->
+      <div class="card">
+        <label>Velocidade</label>
+        <select id="mb">
+          <option value="">-- Selecione --</option>
+          <option>10MB</option><option>20MB</option><option>50MB</option>
+          <option>100MB</option><option>200MB</option><option>300MB</option>
+          <option>400MB</option><option>500MB</option><option>600MB</option>
+          <option>700MB</option><option>800MB</option><option>900MB</option>
+          <option>1GB</option><option>2GB</option><option>3GB</option>
+          <option>4GB</option><option>5GB</option><option>10GB</option>
+          <option>100GB</option>
+        </select>
+      </div>
+
+      <!-- MRC -->
+      <div class="card">
+        <label>Preço de custo Mensal (parceiro) - MRC</label>
+        <input id="custo" type="number" placeholder="Ex: 1000" />
+      </div>
+
+      <!-- NRC -->
+      <div class="card">
+        <label>Preço de custo Instalação (parceiro) - NRC</label>
+        <input id="nrc" type="number" placeholder="Ex: 500" />
+      </div>
+
+      <!-- Cross -->
+      <div class="card">
+        <label>Datacenter / Cross</label>
+        <select id="crossValue">
+          <option value="0">-- Selecione --</option>
+          <option value="1000">AngoNAP Fortaleza</option>
+          <option value="2346.20">Cirion</option>
+          <option value="1542.70">Equinix RJ2</option>
+          <option value="2800">Equinix SP1 (Via IB2B)</option>
+          <option value="1011.50">Equinix SP2</option>
+          <option value="1618.78">Equinix SP3</option>
+          <option value="1580.50">Equinix SP4</option>
+          <option value="2400">Globenet Fortaleza</option>
+          <option value="0">Globenet RJ (Via Alta Rede)</option>
+          <option value="2000">Matrix</option>
+          <option value="800">Odata</option>
+          <option value="1200">Ascenty</option>
+        </select>
+      </div>
+
+      <!-- Barramento -->
+      <div class="card">
+        <label>Barramento</label>
+        <select id="barramentoValue">
+          <option value="0">-- Selecionar --</option>
+          <option value="500">/29</option>
+          <option value="800">/28</option>
+        </select>
+      </div>
+
+      <!-- Ações -->
+      <div class="card actions">
+        <label>&nbsp;</label>
+        <button id="btnCalcular" class="btn primary">Calcular</button>
+        <button id="btnGerarPDF" class="btn secondary" disabled>Gerar PDF</button>
+        <select id="moedaSelect" class="moeda">
+          <option value="BRL">REAL</option>
+          <option value="USD">DÓLAR</option>
+        </select>
+      </div>
+
+      <!-- Resultado / breakdown -->
+      <div class="card result" id="resultadoCard" style="grid-column: 1 / -1;">
+        <h3>Resultado (confira antes de gerar o PDF)</h3>
+        <pre id="resultado" class="output">Nenhum cálculo realizado.</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>Desenvolvido por <strong>Murillo Pimenta</strong> - Todos os direitos reservados ©</div>
+</footer>
+</body>
+</html>

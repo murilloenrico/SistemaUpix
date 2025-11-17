@@ -1,0 +1,384 @@
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Arial', sans-serif;
+    background: #f0f4fb; /* tom suave de fundo */
+    color: #333;
+}
+
+/* Header */
+header {
+    background: #DAE9F8;
+    color: #004aad;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    border-bottom: 3px solid #004aad;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+header img {
+    height: 50px;
+    transition: transform 0.3s;
+}
+
+header img:hover {
+    transform: scale(1.1);
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #004aad;
+    background: #ffffff;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+nav a:hover {
+    background: #004aad;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Container principal */
+.container {
+    max-width: 950px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    min-height: calc(100vh - 160px);
+    transition: all 0.3s;
+}
+
+.container h1 {
+    color: #004aad;
+    margin-bottom: 25px;
+    font-size: 32px;
+    border-bottom: 2px solid #004aad;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+.container p {
+    font-size: 16px;
+    color: #555;
+}
+
+/* Formulários em grid */
+form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 30px;
+    margin-top: 30px;
+    justify-items: stretch;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #004aad;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    height: 36px;
+    background: #DAE9F8;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border: 2px solid #004aad;
+    box-shadow: 0 0 8px rgba(0, 74, 173, 0.3);
+}
+
+/* Botão enviar */
+form button {
+    grid-column: 2;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: none;
+    background: #004aad;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+form button:hover {
+    background: #003080;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Tabelas Banco de Dados */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+table th, table td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+table th {
+    background-color: #004aad;
+    color: #fff;
+}
+
+table td {
+    background: #ffffff;
+}
+
+table tr:hover td {
+    background: #f1f6fc;
+}
+
+/* Botões nas tabelas */
+table button,
+input[type="button"],
+button,
+.btn-email {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #004aad;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+table button:hover,
+input[type="button"]:hover,
+button:hover,
+.btn-email:hover {
+    background-color: #003080;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Footer */
+footer {
+    background-color: #DAE9F8;
+    color: #004aad;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+    border-top: 3px solid #004aad;
+    box-shadow: 0 -3px 6px rgba(0,0,0,0.05);
+}
+
+/* Responsividade */
+@media (max-width: 950px) {
+    form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    form button {
+        grid-column: 1;
+    }
+}
+
+/* Página de precificação */
+.precificacao-container {
+    max-width: 850px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+    text-align: left;
+    transition: all 0.3s;
+}
+
+.precificacao-container h1 {
+    color: #004aad;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    border-bottom: 2px solid #004aad;
+    padding-bottom: 10px;
+}
+
+.precificacao-container label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #004aad;
+    font-size: 14px;
+}
+
+.precificacao-container select,
+.precificacao-container input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-top: 5px;
+    background: #DAE9F8;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+.precificacao-container select:focus,
+.precificacao-container input:focus {
+    outline: none;
+    border: 2px solid #004aad;
+    box-shadow: 0 0 8px rgba(0, 74, 173, 0.3);
+}
+
+#resultado {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+    font-size: 15px;
+    color: #333;
+    line-height: 1.6;
+    transition: all 0.3s;
+}
+:root{
+  --bg: #0b1220;
+  --panel: #07142a;
+  --accent: #0f6fbf;
+  --accent-2: #0b84d6;
+  --muted: #cbd5e1;
+  --card-bg: #07203a;
+  --glass: rgba(255,255,255,0.03);
+  --shadow: rgba(2,12,27,0.6);
+}
+/* Botão de tema */
+.theme-toggle {
+    background: #ffffff;
+    color: #004aad;
+    border: 2px solid #004aad;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background: #004aad;
+    color: #fff;
+    transform: rotate(15deg);
+}
+
+/* Tema escuro */
+body.dark-mode {
+    background: var(--bg);
+    color: var(--muted);
+}
+
+body.dark-mode header {
+    background: var(--panel);
+    color: var(--muted);
+    border-bottom: 3px solid var(--accent);
+}
+
+body.dark-mode nav a {
+    background: var(--card-bg);
+    color: var(--muted);
+}
+
+body.dark-mode nav a:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+body.dark-mode .container,
+body.dark-mode .precificacao-container {
+    background: var(--card-bg);
+    color: var(--muted);
+    box-shadow: 0 6px 20px var(--shadow);
+}
+
+body.dark-mode table th {
+    background: var(--accent);
+}
+
+body.dark-mode table td {
+    background: var(--glass);
+    color: var(--muted);
+}
+
+body.dark-mode footer {
+    background: var(--panel);
+    color: var(--muted);
+    border-top: 3px solid var(--accent);
+}
+
+body.dark-mode .form-group label {
+    color: #fff;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select {
+    background: var(--panel);
+    color: #fff;
+    border: 1px solid #0f6fbf;
+}
+
+body.dark-mode .muted {
+    color: #cbd5e1 !important;
+}

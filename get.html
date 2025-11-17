@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Upix Networks - Dados</title>
+<link rel="icon" href="img/favicon1.png" type="image/png">
+</head>
+<body>
+<header>
+    <a href="principal.html">
+        <img src="https://www.peeringdb.com/m/2.72.1/logos_user_supplied/org-18316-3eeb67d3.png" 
+             alt="Logo Upix Networks" style="height:50px;">
+    </a>
+    <nav>
+        <button id="theme-toggle" class="theme-toggle">🌙</button>
+        <a href="index.html">Registrar</a>
+        <a href="get.html">Banco de Dados</a>
+        <a href="put.html">Editar</a>
+        <a href="delete.html">Enviar</a>
+        <a href="precificacao.html">Precificação</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>Banco de Dados</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Card</th>
+                <th>Gerente de Contas</th>
+                <th>Data de Abertura</th>
+                <th>Ultima Atualização</th>
+                <th>Serviço</th>
+                <th>Capacidade</th>
+                <th>Local</th>
+                <th>Parceiro1</th>
+                <th>Parceiro2</th>
+                <th>Parceiro3</th>
+            </tr>
+        </thead>
+        <tbody id="tabela-corpo"></tbody>
+    </table>
+</div>
+
+<script src="js/get.js"></script>
+</body>
+<footer>
+    Desenvolvido por <strong>Murillo Pimenta</strong> - Todos os direitos reservados ©
+</footer>
+</html>
